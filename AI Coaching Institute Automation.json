@@ -1,0 +1,313 @@
+{
+  "name": "AI Coaching Institute Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "671e1096-89d4-486a-8569-e7fa53a57bc3",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0b484ce1-c6bc-4aef-9f7c-a23c8cb3be14",
+              "name": "student_name",
+              "value": "Rahul Sharma",
+              "type": "string"
+            },
+            {
+              "id": "ab32d8fc-4dc7-40e4-875a-6c8b6b2ad939",
+              "name": "student_email",
+              "value": "student@example.com",
+              "type": "string"
+            },
+            {
+              "id": "27b8b73a-5aba-463d-8fb6-c6a8bc1a6a87",
+              "name": "course_name",
+              "value": "AI & Computer Course",
+              "type": "string"
+            },
+            {
+              "id": "5e7b2adf-74e8-4666-8f66-ceec03adaade",
+              "name": "fee_amount",
+              "value": 2500,
+              "type": "number"
+            },
+            {
+              "id": "9d3e4de5-24d6-4738-8f46-391ce43e574f",
+              "name": "fee_status",
+              "value": "Paid",
+              "type": "string"
+            },
+            {
+              "id": "fb106bdb-039f-47b2-b289-99cb85c8db50",
+              "name": "attendance_status",
+              "value": "Present",
+              "type": "string"
+            },
+            {
+              "id": "2920f445-8433-4f90-95ad-70cbb9ef5f6f",
+              "name": "class_date",
+              "value": "={{$now.toFormat('yyyy-LL-dd')}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e38f16e6-3f82-4da5-8918-40043bcf8f2e",
+      "name": "Student Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9bad460a-a054-4ee9-ad6c-49a0d6188155",
+              "leftValue": "={{$json.fee_status}}",
+              "rightValue": "Pending",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "239125e1-6d9d-4ab6-af8e-044fc3fcc071",
+      "name": "Check Fee Status",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json.student_email}}",
+        "subject": "Coaching Institute - Fee Reminder",
+        "emailType": "text",
+        "message": "=Hello {{$json.student_name}},\n\nThis is a reminder that your fee of ₹{{$json.fee_amount}} for {{$json.course_name}} is pending. Please contact the institute office to complete the payment.\n\nThank you,\nCoaching Institute",
+        "options": {}
+      },
+      "id": "e3ee8582-beb9-4ba6-9d97-39e76547967a",
+      "name": "Send Fee Reminder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        0
+      ],
+      "webhookId": "d7d4be0b-7e6c-4f6a-8dfd-a9d526b4690b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WEO7xnBf5SZ6NsP2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json.student_email}}",
+        "subject": "Coaching Institute - Class Update",
+        "emailType": "text",
+        "message": "=Hello {{$json.student_name}},\n\nYour {{$json.course_name}} class attendance has been recorded as: {{$json.attendance_status}} on {{$json.class_date}}.\n\nThank you,\nCoaching Institute",
+        "options": {}
+      },
+      "id": "24627931-0f89-471a-b7a2-1099adae08a1",
+      "name": "Send Class Update",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        240
+      ],
+      "webhookId": "03dc66d3-3742-4034-b816-fd0602642a80",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WEO7xnBf5SZ6NsP2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1aChMU5qOSTDFMRumt0OxsZElCNyiFVggK-RzRuAyl-o",
+          "mode": "list",
+          "cachedResultName": "aditya rokade ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aChMU5qOSTDFMRumt0OxsZElCNyiFVggK-RzRuAyl-o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1452038719,
+          "mode": "list",
+          "cachedResultName": "Sheet10",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aChMU5qOSTDFMRumt0OxsZElCNyiFVggK-RzRuAyl-o/edit#gid=1452038719"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "threadId": "={{ $json.threadId }}",
+            "labelIds": "={{ $json.labelIds }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "threadId",
+              "displayName": "threadId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "labelIds",
+              "displayName": "labelIds",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "4679e789-b497-4e00-9012-3ff7410e4538",
+      "name": "Save Student Record",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        128
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "h3VMSJPDkBltzff2",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Student Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Student Details": {
+      "main": [
+        [
+          {
+            "node": "Check Fee Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Fee Status": {
+      "main": [
+        [
+          {
+            "node": "Send Fee Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Class Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Fee Reminder": {
+      "main": [
+        [
+          {
+            "node": "Save Student Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Class Update": {
+      "main": [
+        [
+          {
+            "node": "Save Student Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5883bf6d-6ca5-4c13-bb6c-e76d412cbdbd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4894509123381504cfa6bb2028bcdde77c64aab6beb19aca5728ca6e916582c9"
+  },
+  "nodeGroups": [],
+  "id": "hbYzZaRKaBxfRzDj",
+  "tags": []
+}
